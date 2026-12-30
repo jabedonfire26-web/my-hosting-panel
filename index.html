@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Hosting Panel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#101e30;border-bottom:1px solid #26384d}
+h2{margin:0;color:#35e6a2}
+main{max-width:850px;margin:auto;padding:20px}
+.card{background:#132238;padding:20px;border-radius:15px;margin:15px 0}
+button{background:#16bd83;color:#061b15;border:0;padding:13px 18px;border-radius:9px;font-weight:bold}
+input{width:100%;padding:13px;margin:12px 0;background:#091729;color:white;border:1px solid #35475e;border-radius:8px}
+small{color:#a9b8ca}
+.item{padding:14px;background:#0b1a2c;border-radius:10px;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+<h2>MY HOSTING 🚀</h2>
+<small>Personal Website Management Panel</small>
+</header>
+<main>
+<div class="card">
+<h3>Welcome Admin 👋</h3>
+<p>Manage your websites from one place.</p>
+</div>
+
+<div class="card">
+<h3>Upload Website</h3>
+<p>Select your website ZIP file.</p>
+<input type="file" id="file" accept=".zip">
+<button onclick="upload()">Upload Website</button>
+<p id="status"></p>
+</div>
+
+<div class="card">
+<h3>My Websites</h3>
+<div id="sites">No websites loaded yet.</div>
+</div>
+</main>
+
+<script>
+async function upload(){
+const file=document.getElementById('file').files[0];
+const status=document.getElementById('status');
+if(!file){status.textContent='Please select a ZIP file.';return;}
+status.textContent='Backend connection is not configured yet.';
+}
+</script>
+</body>
+</html>
